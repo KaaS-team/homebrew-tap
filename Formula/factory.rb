@@ -1,33 +1,33 @@
 class Factory < Formula
   desc "KaaS Factory command line"
   homepage "https://kaas.team"
-  version "6.2.0"
+  version "9.1.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/KaaS-team/factory/releases/download/v6.2.0/factory-darwin-arm64"
-      sha256 "8e81b71a36c8d032ad843c3caf5712ac3cf59c9b05e21165ad6c4378f5823057"
+      url "https://github.com/KaaS-team/factory/releases/download/v9.1.0/factory_darwin_arm64.tar.gz"
+      sha256 "a873145e8a235f9dff32add43a20e3123f389c666ef31817d6ef9d52ec4a8144"
     end
     on_intel do
-      url "https://github.com/KaaS-team/factory/releases/download/v6.2.0/factory-darwin-x64"
-      sha256 "88693446d50847567c4fa9a93b84b455c8f578bd80f5d383ae5ab3f61972f919"
+      url "https://github.com/KaaS-team/factory/releases/download/v9.1.0/factory_darwin_amd64.tar.gz"
+      sha256 "797a3892178ea451d44d81644d5d85b5a9be34b5b35597e56eb4bff9d322d335"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/KaaS-team/factory/releases/download/v6.2.0/factory-linux-arm64"
-      sha256 "00651e02b31fd255fe29c1d39c42980da4a7bbe1df65bb80eacdf1458d3a2bce"
+      url "https://github.com/KaaS-team/factory/releases/download/v9.1.0/factory_linux_arm64.tar.gz"
+      sha256 "807255a80655a656a868abf5b8a7f89c00241789cd5bbba11d1a6931d2e7c48a"
     end
     on_intel do
-      url "https://github.com/KaaS-team/factory/releases/download/v6.2.0/factory-linux-x64"
-      sha256 "6de887fdbfe3dfc9b478f653b1b097190153472a12ee9c39a816da24abad19b7"
+      url "https://github.com/KaaS-team/factory/releases/download/v9.1.0/factory_linux_amd64.tar.gz"
+      sha256 "2d2dfbaaa1092245513b684fead2719fe32bca1ed2e5784d76d34159393e7c06"
     end
   end
 
   def install
-    bin.install Dir["factory-*"].first => "factory"
+    bin.install "factory"
   end
 
   test do
