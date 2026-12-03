@@ -17,7 +17,7 @@
 #       gh api repos/KaaS-team/homebrew-tap/dispatches \
 #         -f event_type=factory-release -f "client_payload[tag]=$TAG"
 #
-# Manual run: Actions > bump-formula > Run workflow, with a tag such as v6.2.0.
+# Manual run: Actions > bump-formula > Run workflow, with a tag such as v9.1.0.
 
 name: bump-formula
 
@@ -27,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag, for example v6.2.0"
+        description: "Release tag, for example v9.1.0"
         required: true
         type: string
 
@@ -75,8 +75,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
           git add Formula/factory.rb
-          git commit -m "factory $TAG" -m "Bump the formula to $TAG from SHA256SUMS."
+          git commit -m "factory $TAG" -m "Bump the formula to $TAG from checksums.txt."
           git push -u origin "$branch"
           gh pr create --draft --base main --head "$branch" \
             --title "factory $TAG" \
-            --body "Bump Formula/factory.rb to $TAG. Checksums come from the release SHA256SUMS."
+            --body "Bump Formula/factory.rb to $TAG. Checksums come from the release checksums.txt."
