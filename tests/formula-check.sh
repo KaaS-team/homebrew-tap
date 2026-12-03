@@ -6,8 +6,8 @@ set -eu
 cd "$(dirname "$0")/.."
 
 FORMULA=${FORMULA:-Formula/factory.rb}
-FIXTURE=tests/fixtures/SHA256SUMS
-TAG=v6.2.0
+FIXTURE=tests/fixtures/checksums.txt
+TAG=v9.1.0
 fail=0
 
 ok() { printf 'ok    %s\n' "$1"; }
@@ -20,7 +20,7 @@ trap 'rm -rf "$tmp"' EXIT INT TERM
 [ -f "$FIXTURE" ] || { bad "$FIXTURE is missing"; exit 1; }
 
 # 1. Four release URLs, one per platform.
-n_url=$(grep -c '^ *url "https://github.com/[^"]*/releases/download/v[0-9.]*/factory-[a-z0-9-]*"$' "$FORMULA" || true)
+n_url=$(grep -c '^ *url "https://github.com/[^"]*/releases/download/v[0-9.]*/factory_[a-z]*_[a-z0-9]*\.tar\.gz"$' "$FORMULA" || true)
 if [ "$n_url" -eq 4 ]; then ok "formula has 4 release url lines"; else bad "formula has $n_url release url lines, want 4"; fi
 
 # 2. Four 64-hex sha256 values.
@@ -30,7 +30,7 @@ if [ "$n_sha" -eq 4 ]; then ok "formula has 4 sha256 lines of 64 hex digits"; el
 # 3, 4, 6. Checks against the fixture. They apply only while the formula is at the
 # fixture's version; a later auto-bump is checked by 1, 2 and 5 instead.
 if grep -qx "  version \"${TAG#v}\"" "$FORMULA"; then
-  for asset in factory-darwin-arm64 factory-darwin-x64 factory-linux-arm64 factory-linux-x64; do
+  for asset in factory_darwin_arm64.tar.gz factory_darwin_amd64.tar.gz factory_linux_arm64.tar.gz factory_linux_amd64.tar.gz; do
     want=$(awk -v f="$asset" '$2 == f { print $1; exit }' "$FIXTURE")
     if grep -q "$want" "$FORMULA" && grep -q "/$asset\"" "$FORMULA"; then
       ok "$asset checksum matches $FIXTURE"
@@ -57,7 +57,12 @@ OUT="$tmp/a.rb" sh scripts/bump-formula.sh "$TAG" >/dev/null
 if cmp -s "$tmp/a.rb" "$tmp/b.rb"; then ok "re-running over an existing file changes nothing"; else bad "re-run over an existing file changed the output"; fi
 
 # 7. A bad tag is refused.
-if OUT="$tmp/c.rb" sh scripts/bump-formula.sh 6.2.0 >/dev/null 2>&1; then bad "bump-formula.sh accepted a tag without v"; else ok "bump-formula.sh refuses a tag without v"; fi
+if OUT="$tmp/c.rb" sh scripts/bump-formula.sh 9.1.0 >/dev/null 2>&1; then bad "bump-formula.sh accepted a tag without v"; else ok "bump-formula.sh refuses a tag without v"; fi
+
+# 9. The README names the formula's version and no other.
+fv=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$FORMULA")
+rv=$(grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' README.md | sort -u | tr '\n' ' ')
+if [ "$rv" = "v$fv " ]; then ok "README names only the formula version v$fv"; else bad "README names $rv; the formula is v$fv"; fi
 
 # 8. No em dashes in the files this change owns.
 dash=$(printf '\342\200\224')
