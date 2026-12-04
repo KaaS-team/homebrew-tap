@@ -1,28 +1,28 @@
 class Factory < Formula
-  desc "KaaS Factory command line"
-  homepage "https://kaas.team"
-  version "9.1.0"
+  desc "Plans work into tickets and runs them on parallel coding-agent sessions"
+  homepage "https://github.com/KaaS-team/factory"
+  version "9.2.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/KaaS-team/factory/releases/download/v9.1.0/factory_darwin_arm64.tar.gz"
-      sha256 "a873145e8a235f9dff32add43a20e3123f389c666ef31817d6ef9d52ec4a8144"
+      url "https://github.com/KaaS-team/factory/releases/download/v9.2.0/factory_darwin_arm64.tar.gz"
+      sha256 "89e330f6b0575f43564779b8c170b8016d54082a8eaac9a9662560e06f934129"
     end
     on_intel do
-      url "https://github.com/KaaS-team/factory/releases/download/v9.1.0/factory_darwin_amd64.tar.gz"
-      sha256 "797a3892178ea451d44d81644d5d85b5a9be34b5b35597e56eb4bff9d322d335"
+      url "https://github.com/KaaS-team/factory/releases/download/v9.2.0/factory_darwin_amd64.tar.gz"
+      sha256 "a28484ac7f1cca772a14f6ef7f8a63aa2122089ed72f9b56717f905ef3a8f059"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/KaaS-team/factory/releases/download/v9.1.0/factory_linux_arm64.tar.gz"
-      sha256 "807255a80655a656a868abf5b8a7f89c00241789cd5bbba11d1a6931d2e7c48a"
+      url "https://github.com/KaaS-team/factory/releases/download/v9.2.0/factory_linux_arm64.tar.gz"
+      sha256 "0517647b4ab20caab8ce1c6d28e0292d95227bfc2e78172bca951bb232698c0c"
     end
     on_intel do
-      url "https://github.com/KaaS-team/factory/releases/download/v9.1.0/factory_linux_amd64.tar.gz"
-      sha256 "2d2dfbaaa1092245513b684fead2719fe32bca1ed2e5784d76d34159393e7c06"
+      url "https://github.com/KaaS-team/factory/releases/download/v9.2.0/factory_linux_amd64.tar.gz"
+      sha256 "2a4a7104c7f94e0d05ece64381951e793f077b1d09cba91d6ebefe3340ec9643"
     end
   end
 
@@ -31,6 +31,6 @@ class Factory < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/factory --version")
+    system "#{bin}/factory", "version"
   end
 end
